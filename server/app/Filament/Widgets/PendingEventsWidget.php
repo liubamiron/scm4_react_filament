@@ -33,7 +33,8 @@ class PendingEventsWidget extends TableWidget
             ->query(fn () => self::pendingQuery()->orderBy('date'))
             ->columns([
                 ImageColumn::make('image')
-                    ->label(''),
+                    ->label('')
+                    ->visibleFrom('sm'),
                 TextColumn::make('title_ro')
                     ->label('Titlu / Заголовок')
                     ->wrap(),
@@ -46,11 +47,15 @@ class PendingEventsWidget extends TableWidget
                     ->label('Publică / Опубликовать')
                     ->icon(Heroicon::Eye)
                     ->color('success')
+                    ->iconButton()
+                    ->tooltip('Publică / Опубликовать')
                     ->requiresConfirmation()
                     ->action(fn (Event $record) => $record->update(['is_published' => true])),
                 Action::make('edit')
                     ->label('Editează / Изменить')
                     ->icon(Heroicon::PencilSquare)
+                    ->iconButton()
+                    ->tooltip('Editează / Изменить')
                     ->url(fn (Event $record) => EventResource::getUrl('edit', ['record' => $record])),
             ])
             ->emptyStateHeading('Niciun eveniment în așteptare / Нет ожидающих событий')

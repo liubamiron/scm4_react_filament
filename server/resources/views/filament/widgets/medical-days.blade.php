@@ -2,21 +2,22 @@
 <x-filament-widgets::widget>
     <style>
         .md-cal { display: grid; gap: 1.25rem; }
-        .md-head { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1rem; }
+        .md-head { display: flex; align-items: flex-start; overflow-wrap: anywhere; gap: .5rem; font-weight: 600; font-size: 1rem; }
         .md-sub { font-size: .8rem; color: rgb(107 114 128); margin-top: .15rem; }
-        .md-next { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+        .md-next { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
         .md-card { border: 1px solid rgb(229 231 235); border-radius: .75rem; padding: .85rem 1rem; display: flex; gap: .85rem; align-items: flex-start; }
         .md-card.is-today { border-color: rgb(245 158 11); background: rgb(255 251 235); }
         .md-date { flex: none; width: 3.1rem; text-align: center; border-radius: .5rem; background: rgb(254 243 199); color: rgb(146 64 14); padding: .3rem 0; line-height: 1.1; }
         .md-date b { display: block; font-size: 1.25rem; }
         .md-date span { font-size: .7rem; text-transform: uppercase; letter-spacing: .03em; }
+        .md-card > div:last-child { min-width: 0; overflow-wrap: anywhere; }
         .md-name { font-weight: 600; font-size: .875rem; line-height: 1.3; }
         .md-ru { font-size: .78rem; color: rgb(107 114 128); line-height: 1.3; margin-top: .15rem; }
         .md-in { font-size: .75rem; color: rgb(217 119 6); font-weight: 600; margin-top: .3rem; }
-        .md-years { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+        .md-years { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
         .md-year > summary { cursor: pointer; font-weight: 600; font-size: .9rem; padding: .5rem 0; }
         .md-table { width: 100%; font-size: .82rem; border-collapse: collapse; }
-        .md-table td { padding: .45rem .5rem; border-top: 1px solid rgb(243 244 246); vertical-align: top; }
+        .md-table td { padding: .45rem .5rem; overflow-wrap: anywhere; border-top: 1px solid rgb(243 244 246); vertical-align: top; }
         .md-table td:first-child { white-space: nowrap; color: rgb(107 114 128); width: 1%; }
         .md-table tr.is-past td { opacity: .45; }
         .md-badge { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 999px; padding: .05rem .45rem; margin-left: .3rem; background: rgb(219 234 254); color: rgb(30 64 175); }
@@ -31,7 +32,7 @@
         <div class="md-cal">
             <div>
                 <div class="md-head">
-                    <x-filament::icon icon="heroicon-o-calendar-days" style="width:1.25rem;height:1.25rem;color:rgb(217 119 6)" />
+                    <x-filament::icon icon="heroicon-o-calendar-days" style="flex:none;width:1.25rem;height:1.25rem;color:rgb(217 119 6)" />
                     Zile importante în medicină / Важные дни в медицине
                 </div>
                 <div class="md-sub">Următoarele zile de sănătate marcate în Republica Moldova / Ближайшие даты</div>
