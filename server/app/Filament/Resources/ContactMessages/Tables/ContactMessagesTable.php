@@ -44,8 +44,19 @@ class ContactMessagesTable
                     ->label('Primit la')
                     ->dateTime('d.m.Y H:i')
                     ->sortable(),
+                TextColumn::make('replied_at')
+                    ->label('Răspuns la')
+                    ->dateTime('d.m.Y H:i')
+                    ->placeholder('Fără răspuns')
+                    ->sortable(),
             ])
             ->filters([
+                TernaryFilter::make('replied_at')
+                    ->label('Răspuns')
+                    ->nullable()
+                    ->placeholder('Toate')
+                    ->trueLabel('Cu răspuns')
+                    ->falseLabel('Fără răspuns'),
                 TernaryFilter::make('is_read')
                     ->label('Citit')
                     ->placeholder('Toate')

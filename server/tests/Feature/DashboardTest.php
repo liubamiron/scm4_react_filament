@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Filament\Widgets\MedicalDaysWidget;
 use App\Filament\Widgets\PendingEventsWidget;
 use App\Filament\Widgets\SiteStatsOverview;
+use App\Filament\Widgets\UnreadMessagesWidget;
+use App\Models\ContactMessage;
 use App\Models\Event;
 use App\Models\User;
 use App\Support\MedicalDays;
@@ -34,6 +36,22 @@ class DashboardTest extends TestCase
         Livewire::test(SiteStatsOverview::class)->assertOk();
         Livewire::test(PendingEventsWidget::class)->assertSee('Pending edited');
         Livewire::test(MedicalDaysWidget::class)->assertSee('Zile importante în medicină');
+    }
+
+    public function test_unread_messages_widget_lists_only_unread(): void
+    {
+        $this->actingAs(User::factory()->create()->assignRole(User::ROLE_ADMIN));
+
+        $unread = ContactMessage::create(['name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Salut']);
+        $read = ContactMessage::create(['name' => 'Ion', 'email' => 'ion@example.com', 'message' => 'Citit', 'is_read' => true]);
+
+        Livewire::test(UnreadMessagesWidget::class)
+            ->assertCanSeeTableRecords([$unread])
+            ->assertCanNotSeeTableRecords([$read]);
+
+        $this->get("/admin/contact-messages/{$unread->id}")->assertOk();
+
+        Livewire::test(UnreadMessagesWidget::class)->assertCanNotSeeTableRecords([$unread]);
     }
 
     public function test_medical_days_resolve_relative_dates_and_wrap_year(): void

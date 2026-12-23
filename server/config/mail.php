@@ -115,4 +115,7 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Staff addresses (comma-separated) alerted about new contact-form messages.
+    'contact_notify' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONTACT_NOTIFY_EMAIL', ''))))),
+
 ];

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ContactMessages\Schemas;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
 
 class ContactMessageInfolist
 {
@@ -30,6 +31,22 @@ class ContactMessageInfolist
                         TextEntry::make('message')
                             ->hiddenLabel()
                             ->columnSpanFull(),
+                    ]),
+                Section::make('Răspuns')
+                    ->visible(fn ($record) => $record->replied_at !== null)
+                    ->columnSpanFull()
+                    ->columns(2)
+                    ->components([
+                        TextEntry::make('reply')
+                            ->hiddenLabel()
+                            ->formatStateUsing(fn (string $state) => new HtmlString(nl2br(e($state))))
+                            ->columnSpanFull(),
+                        TextEntry::make('replier.name')
+                            ->label('Răspuns de')
+                            ->placeholder('—'),
+                        TextEntry::make('replied_at')
+                            ->label('Trimis la')
+                            ->dateTime('d.m.Y H:i'),
                     ]),
             ]);
     }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Filament\Resources\ContactMessages\ContactMessageResource;
+use App\Mail\NewContactMessageMail;
 use App\Models\ContactMessage;
 use App\Models\Event;
 use App\Models\LawDocument;
@@ -8,6 +10,7 @@ use App\Models\Partner;
 use App\Models\TransparencyCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -105,10 +108,17 @@ Route::post('/contact-messages', function (Request $request) {
     ]);
 
     $elapsedMs = now()->getTimestampMs() - $data['started_at'];
-    $looksLikeBot = filled($data['website']) || $elapsedMs < 3000;
+    $looksLikeBot = filled($data['website'] ?? null) || $elapsedMs < 3000;
 
     if (! $looksLikeBot) {
-        ContactMessage::create(Arr::only($data, ['name', 'email', 'message']));
+        $message = ContactMessage::create(Arr::only($data, ['name', 'email', 'message']));
+
+        // After the response, and never fatal: the message is already saved, so
+        // a mail server problem must not reach the visitor.
+        if ($recipients = config('mail.contact_notify')) {
+            $url = ContactMessageResource::getUrl('view', ['record' => $message], panel: 'admin');
+            defer(fn () => rescue(fn () => Mail::to($recipients)->send(new NewContactMessageMail($url))));
+        }
     }
 
     return response()->json(['ok' => true], 201);

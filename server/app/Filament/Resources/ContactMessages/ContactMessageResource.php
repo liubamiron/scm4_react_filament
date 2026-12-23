@@ -14,8 +14,8 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Schema as DbSchema;
 
-// Inbox for the public contact form. Read-only: messages are created through
-// the API and admins only read / mark / delete them here.
+// Inbox for the public contact form. Messages are created through the API;
+// admins read, answer and delete them here.
 class ContactMessageResource extends Resource
 {
     protected static ?string $model = ContactMessage::class;
