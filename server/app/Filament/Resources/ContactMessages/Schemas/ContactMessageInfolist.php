@@ -39,13 +39,14 @@ class ContactMessageInfolist
                     ->components([
                         TextEntry::make('reply')
                             ->hiddenLabel()
+                            ->placeholder('Răspuns în afara panoului (telefon, e-mail)')
                             ->formatStateUsing(fn (string $state) => new HtmlString(nl2br(e($state))))
                             ->columnSpanFull(),
                         TextEntry::make('replier.name')
                             ->label('Răspuns de')
                             ->placeholder('—'),
                         TextEntry::make('replied_at')
-                            ->label('Trimis la')
+                            ->label('Răspuns la')
                             ->dateTime('d.m.Y H:i'),
                     ]),
             ]);

@@ -19,14 +19,14 @@ class SiteStatsOverview extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        $unread = ContactMessage::where('is_read', false)->count();
+        $unanswered = ContactMessage::unanswered()->count();
         $pending = PendingEventsWidget::pendingQuery()->count();
 
         return [
-            Stat::make('Mesaje necitite / Непрочитанные', $unread)
-                ->description($unread > 0 ? 'Așteaptă răspuns / Ждут ответа' : 'Toate citite / Все прочитаны')
-                ->descriptionIcon($unread > 0 ? Heroicon::Clock : Heroicon::CheckCircle)
-                ->color($unread > 0 ? 'warning' : 'success')
+            Stat::make('Mesaje fără răspuns / Без ответа', $unanswered)
+                ->description($unanswered > 0 ? 'Așteaptă răspuns / Ждут ответа' : 'Toate au răspuns / На все ответили')
+                ->descriptionIcon($unanswered > 0 ? Heroicon::Clock : Heroicon::CheckCircle)
+                ->color($unanswered > 0 ? 'warning' : 'success')
                 ->url(ContactMessageResource::getUrl('index')),
 
             Stat::make('Evenimente nepublicate / Неопубликованные события', $pending)

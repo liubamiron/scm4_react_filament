@@ -34,6 +34,7 @@ class ViewContactMessage extends ViewRecord
     {
         return [
             $this->replyAction(),
+            $this->markAnsweredAction(),
             DeleteAction::make(),
         ];
     }
@@ -96,6 +97,28 @@ class ViewContactMessage extends ViewRecord
 
                 $sent
                     ? Notification::make()->success()->title('Răspunsul a fost trimis')->send()
+                    : Notification::make()->warning()->title('Un alt administrator a răspuns deja')->send();
+            });
+    }
+
+    // For messages answered by phone or from someone's own mail program.
+    private function markAnsweredAction(): Action
+    {
+        return Action::make('markAnswered')
+            ->label('Marchează ca răspuns')
+            ->icon(Heroicon::Check)
+            ->color('gray')
+            ->visible(fn (ContactMessage $record) => $record->replied_at === null)
+            ->requiresConfirmation()
+            ->modalDescription('Nu se trimite niciun e-mail. Folosiți dacă ați răspuns deja prin telefon sau din altă poștă.')
+            ->action(function (ContactMessage $record): void {
+                // Conditional, so it never overwrites a reply another admin just sent.
+                $marked = ContactMessage::unanswered()->find($record->getKey())
+                    ?->update(['replied_at' => now(), 'replied_by' => auth()->id()]);
+                $record->refresh();
+
+                $marked
+                    ? Notification::make()->success()->title('Mesajul a fost marcat ca răspuns')->send()
                     : Notification::make()->warning()->title('Un alt administrator a răspuns deja')->send();
             });
     }

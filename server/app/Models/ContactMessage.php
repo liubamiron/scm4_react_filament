@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\LogsChanges;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Activitylog\LogOptions;
@@ -25,6 +26,11 @@ class ContactMessage extends Model
         'is_read' => 'boolean',
         'replied_at' => 'datetime',
     ];
+
+    public function scopeUnanswered(Builder $query): void
+    {
+        $query->whereNull('replied_at');
+    }
 
     public function replier(): BelongsTo
     {

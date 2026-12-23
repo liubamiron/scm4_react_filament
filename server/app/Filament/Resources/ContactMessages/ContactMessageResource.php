@@ -34,13 +34,13 @@ class ContactMessageResource extends Resource
     {
         // The badge renders on every admin page; a pending migration must not
         // take the whole panel down with it.
-        if (! DbSchema::hasTable('contact_messages')) {
+        if (! DbSchema::hasColumn('contact_messages', 'replied_at')) {
             return null;
         }
 
-        $unread = ContactMessage::where('is_read', false)->count();
+        $unanswered = ContactMessage::unanswered()->count();
 
-        return $unread > 0 ? (string) $unread : null;
+        return $unanswered > 0 ? (string) $unanswered : null;
     }
 
     public static function infolist(Schema $schema): Schema

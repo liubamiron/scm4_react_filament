@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\ContactMessages\ContactMessageResource;
+use App\Filament\Resources\ContactMessages\Pages\ViewContactMessage;
 use App\Filament\Widgets\MedicalDaysWidget;
 use App\Filament\Widgets\PendingEventsWidget;
 use App\Filament\Widgets\SiteStatsOverview;
@@ -38,22 +40,26 @@ class DashboardTest extends TestCase
         Livewire::test(MedicalDaysWidget::class)->assertSee('Zile importante în medicină');
     }
 
-    public function test_messages_bell_lists_only_unread(): void
+    public function test_messages_bell_keeps_messages_until_answered(): void
     {
         $this->actingAs(User::factory()->create()->assignRole(User::ROLE_ADMIN));
 
-        $unread = ContactMessage::create(['name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Salut']);
-        ContactMessage::create(['name' => 'Ion', 'email' => 'ion@example.com', 'message' => 'Citit', 'is_read' => true]);
+        $open = ContactMessage::create(['name' => 'Ana', 'email' => 'ana@example.com', 'message' => 'Salut']);
+        ContactMessage::create(['name' => 'Ion', 'email' => 'ion@example.com', 'message' => 'Gata', 'replied_at' => now()]);
 
-        Livewire::test(MessagesBell::class)
-            ->assertSee('Ana')
-            ->assertDontSee('Ion');
+        $this->get("/admin/contact-messages/{$open->id}")->assertOk()->assertSeeLivewire(MessagesBell::class);
+        $this->assertTrue($open->refresh()->is_read);
+        Livewire::test(MessagesBell::class)->assertSee('Ana')->assertDontSee('Ion');
+        $this->assertSame('1', ContactMessageResource::getNavigationBadge());
 
-        $this->get('/admin')->assertOk()->assertSeeLivewire(MessagesBell::class);
+        Livewire::test(ViewContactMessage::class, ['record' => $open->id])
+            ->callAction('markAnswered')
+            ->assertActionHidden('markAnswered')
+            ->assertActionHidden('reply')
+            ->assertSee('Răspuns în afara panoului');
 
-        $this->get("/admin/contact-messages/{$unread->id}")->assertOk();
-
-        Livewire::test(MessagesBell::class)->assertDontSee('Ana')->assertSee('Niciun mesaj nou');
+        Livewire::test(MessagesBell::class)->assertDontSee('Ana');
+        $this->assertNull(ContactMessageResource::getNavigationBadge());
     }
 
     public function test_medical_days_resolve_relative_dates_and_wrap_year(): void

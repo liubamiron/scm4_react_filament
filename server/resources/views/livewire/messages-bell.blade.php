@@ -11,12 +11,12 @@
                 color="gray"
                 :icon="Heroicon::OutlinedBell"
                 icon-size="lg"
-                label="Mesaje noi / Новые сообщения"
+                label="Mesaje fără răspuns / Сообщения без ответа"
             />
         </x-slot>
 
         <x-filament::dropdown.header :icon="$count ? Heroicon::OutlinedEnvelope : Heroicon::OutlinedCheckCircle">
-            {{ $count ? 'Mesaje noi / Новые сообщения' : 'Niciun mesaj nou / Нет новых сообщений' }}
+            {{ $count ? 'Mesaje fără răspuns / Сообщения без ответа' : 'Toate mesajele au răspuns / На все сообщения ответили' }}
         </x-filament::dropdown.header>
 
         <x-filament::dropdown.list>
