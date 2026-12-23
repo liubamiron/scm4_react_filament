@@ -37,7 +37,8 @@ class ContactMessagesTable
                     ->copyable(),
                 TextColumn::make('message')
                     ->label('Mesaj')
-                    ->limit(60)
+                    ->wrap()
+                    ->lineClamp(3)
                     ->searchable()
                     ->color('gray'),
                 TextColumn::make('created_at')
@@ -64,8 +65,8 @@ class ContactMessagesTable
                     ->falseLabel('Necitite'),
             ])
             ->recordActions([
-                ViewAction::make(),
-                DeleteAction::make(),
+                ViewAction::make()->iconButton(),
+                DeleteAction::make()->iconButton(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

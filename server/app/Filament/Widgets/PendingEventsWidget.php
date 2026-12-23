@@ -19,6 +19,12 @@ class PendingEventsWidget extends TableWidget
 
     protected int|string|array $columnSpan = 'full';
 
+    // An empty table only takes up space; the stats card already shows the zero.
+    public static function canView(): bool
+    {
+        return self::pendingQuery()->exists();
+    }
+
     public static function pendingQuery(): Builder
     {
         return Event::query()

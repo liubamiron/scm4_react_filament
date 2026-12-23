@@ -1,11 +1,11 @@
 {{-- The panel has no custom Tailwind theme, so utility classes here would not be compiled: styles are scoped below. --}}
 <x-filament-widgets::widget>
     <style>
-        .md-cal { display: grid; gap: 1.25rem; }
+        .md-cal { display: grid; gap: .75rem; }
         .md-head { display: flex; align-items: flex-start; overflow-wrap: anywhere; gap: .5rem; font-weight: 600; font-size: 1rem; }
         .md-sub { font-size: .8rem; color: rgb(107 114 128); margin-top: .15rem; }
         .md-next { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
-        .md-card { border: 1px solid rgb(229 231 235); border-radius: .75rem; padding: .85rem 1rem; display: flex; gap: .85rem; align-items: flex-start; }
+        .md-card { border: 1px solid rgb(229 231 235); border-radius: .75rem; padding: .55rem .7rem; display: flex; gap: .65rem; align-items: flex-start; }
         .md-card.is-today { border-color: rgb(245 158 11); background: rgb(255 251 235); }
         .md-date { flex: none; width: 3.1rem; text-align: center; border-radius: .5rem; background: rgb(254 243 199); color: rgb(146 64 14); padding: .3rem 0; line-height: 1.1; }
         .md-date b { display: block; font-size: 1.25rem; }
@@ -65,7 +65,7 @@
 
             <div class="md-years">
                 @foreach ($years as $year => $days)
-                    <details class="md-year" @if ($loop->first) open @endif>
+                    <details class="md-year">
                         <summary>Calendar {{ $year }}</summary>
                         <table class="md-table">
                             @foreach ($days as $day)
